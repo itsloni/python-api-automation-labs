@@ -1,0 +1,61 @@
+{
+  "students": [
+    {
+      "id": "2",
+      "name": "Kim",
+      "location": "US",
+      "phone": "98876543213",
+      "courses": [
+        "Python",
+        "Appium"
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Smith",
+      "location": "Canada",
+      "phone": "165498765",
+      "courses": [
+        "C#",
+        "RestAPI"
+      ]
+    },
+    {
+      "name": "Loni",
+      "location": "United States of America",
+      "phone": "+198997799",
+      "skills": [
+        "Machine Learning",
+        "Security Engineering",
+        "Python Autommation Engineer",
+        "APISec University",
+        "Try Hack Me"
+      ],
+      "company": "Tesla",
+      "id": "LBK-Fauwcrc"
+    },
+    {
+      "name": "Lonimi",
+      "location": "Canada",
+      "phone": "+108389978",
+      "course": [
+        "python",
+        "javascript",
+        "golang"
+      ],
+      "id": "CU2QBlu-hxE"
+    },
+    {
+      "name": "Lonimi",
+      "location": "Canada",
+      "phone": "+108389978",
+      "course": [
+        "python",
+        "javascript",
+        "golang"
+      ],
+      "id": "VuLiSvTXaRM"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

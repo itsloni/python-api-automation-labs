@@ -1,0 +1,34 @@
+import pytest
+import requests
+import json
+
+student_id = None
+BASE_URL = "http://localhost:3000/students"
+HEADERS = {"Content-Type": "application/json"}
+
+def test_CreateStudentUsingDictionary(): #NOTE THIS STYLE BELOW IS FOR WHEN YOU REQUEST BODY IS IN DICTIONARY FORMAT!
+    global student_id
+    request_body_payload = {
+        "name": "Lonimi",
+        "location" : "Canada",
+        "phone" : "+108389978",
+        "course" : ["python", "javascript", "golang"]
+    }
+    res = requests.post(BASE_URL, headers=HEADERS, json=request_body_payload) #Okay, so you can pass your request payload as. JSON or data.
+    # Now, if you're using JSON. you do not need to you do not need to add the headers parameter if the headers only contain the content type, because
+    # JSON automatically falls under that content type. However, if you're using the data, so you're using data equals to your request payload, then
+    # and only then do you use headers. Because you need to specify the content type. However, it is safe in general to always have your headers because,
+    # you know, sometimes your headers is not just the content type, but your headers is also the authentication key or the validation key.
+    # And note, whenever you're using data, ensure you use the json.dumps. Why? Because it must always convert the data or the Python dictionary to a
+    # JSON string, and that is what the dumps does. It converts it from a Python dictionary to a JSON string whenever you're using data instead of JSON parameter.
+    # ------->res = requests.post(BASE_URL, data=json.dumps(request_body_payload), headers=HEADERS) # So you see how "data" parameter uses 'json.dumps'
+    assert res.status_code == 201, "Response not created"
+    data = res.json()
+    assert data["name"] == "Lonimi", "Name is not correct"
+    assert data["location"] == "Canada", "Location is not correct"
+    assert data["phone"] == "+108389978"
+    assert data["course"][0] == "python", "Course 1 should be python"
+    assert data["course"][1] == "javascript", "Course 2 should be javascript"
+    assert data["course"][2] == "golang", "Course 3 should be golang"
+    student_id = data["id"]
+    print(data)
