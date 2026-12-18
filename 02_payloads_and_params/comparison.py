@@ -31,6 +31,6 @@ def test_CreateStudentUsingDictionary(): #NOTE THIS STYLE BELOW IS FOR WHEN YOU 
 def delete_student():
     yield
     res = requests.delete(f"{BASE_URL}/{student_id}", headers=HEADERS)
-    assert res.status_code == 200, "Wrong statsus code"
+    assert res.status_code == 200, "Wrong status code"
     print(res.json())
     print("student deleted")
