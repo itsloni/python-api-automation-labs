@@ -47,7 +47,7 @@ class Student:
 
 student = Student("Lonimi", "USA", "108389933", ["python, javascript, golang"])
 # Then you convert it to a dictionary to be used as a payload using "__dict__"
-student.__dict__ # This is the equivalent of the student variable in line 48 but just as a dictionary to be used in the requests call.
+request_body_payload2 = student.__dict__ # This is the equivalent of the student variable in line 48 but just as a dictionary to be used in the requests call.
 
 
 
