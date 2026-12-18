@@ -6,6 +6,7 @@ student_id = None
 BASE_URL = "http://localhost:3000/students"
 HEADERS = {"Content-Type": "application/json"}
 
+
 def test_CreateStudentUsingDictionary(): #NOTE THIS STYLE BELOW IS FOR WHEN YOU REQUEST BODY IS IN DICTIONARY FORMAT!
     global student_id
     request_body_payload = {
@@ -32,3 +33,21 @@ def test_CreateStudentUsingDictionary(): #NOTE THIS STYLE BELOW IS FOR WHEN YOU 
     assert data["course"][2] == "golang", "Course 3 should be golang"
     student_id = data["id"]
     print(data)
+
+
+
+# THIS STYLE BELOW IF THE PYTHON CUSTOM CLASS REQUEST PAYLOAD FORMAT . YOU SIMPLY CREATE A CLASS WITH AN ATRRIBUTE OF THE PAYLOAD AND THEN YOU USE "__dict__" to convert it to a python dictionary which you'll then use as the payload
+
+class Student:
+    def __init__(self, name, location, phone, courses):
+        self.name = name
+        self.location = location
+        self.phone = phone
+        self.courses = courses
+
+student = Student("Lonimi", "USA", "108389933", ["python, javascript, golang"])
+# Then you convert it to a dictionary to be used as a payload using "__dict__"
+student.__dict__ # This is the equivalent of the student variable in line 48 but just as a dictionary to be used in the requests call.
+
+
+
