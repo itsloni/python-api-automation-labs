@@ -35,9 +35,9 @@ def test_CreateStudentUsingDictionary(): #NOTE THIS STYLE BELOW IS FOR WHEN YOU 
     print(data)
 
 
-
+#PYTHON CUSTOM CLASS
 # THIS STYLE BELOW IF THE PYTHON CUSTOM CLASS REQUEST PAYLOAD FORMAT . YOU SIMPLY CREATE A CLASS WITH AN ATRRIBUTE OF THE PAYLOAD AND THEN YOU USE "__dict__" to convert it to a python dictionary which you'll then use as the payload
-
+# Note everything below here from line 41 to 50 will be inside their own test function like line 10 to 35
 class Student:
     def __init__(self, name, location, phone, courses):
         self.name = name
@@ -50,4 +50,16 @@ student = Student("Lonimi", "USA", "108389933", ["python, javascript, golang"])
 request_body_payload2 = student.__dict__ # This is the equivalent of the student variable in line 48 but just as a dictionary to be used in the requests call.
 
 
+# PYTHON DATACLASS AND PYTHON CUSTOM CLASS ARE THE SAME DATA CLASS IS ONLY USED TO STORE ONLY THE DATA.
+# when using python dataclass you need to import it form dataclasses as shown below.
+from dataclasses import dataclass
+# Note everything below here will be inside their own test function like line 10 to 35
+@dataclass
+class Student2:
+        name: str
+        location: str
+        phone: str
+        courses: list
 
+student2 = Student2("Lonimi", "USA", "108389933", ["python, javascript, golang"])
+request_body_payload3 = student2.__dict__
