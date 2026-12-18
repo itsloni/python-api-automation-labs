@@ -63,3 +63,17 @@ class Student2:
 
 student2 = Student2("Lonimi", "USA", "108389933", ["python, javascript, golang"])
 request_body_payload3 = student2.__dict__
+
+
+
+# NOTE : NOW THE FINAL REQUEST PAYLOAD FORMAT IS TEH EXTERNAL JSON FILE METHOD AND THE FILE WE'RE USING IS THE BODY.JSON FILE
+# FIRST WE NEED TO READ THE FILE AND TO DO THAT WE NEED TO OPEN IT FIRST SO :
+
+# Note: this is code from 73 to 74 must be put inside the function just like the way request_body_payload is put inside the function from line 10 to 35
+with open("body.json", "r") as file:
+    request_body = json.load(file) # This reads the json file and converts it to a python dict
+
+
+
+
+
