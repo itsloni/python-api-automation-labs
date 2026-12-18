@@ -5,10 +5,16 @@ cryptography==51.0.1
 Faker==40.83.0
 google-auth==2.63.7
 idna==3.22
+iniconfig==2.3.1
 jsonpath-ng==1.18.0
+packaging==26.4
+pluggy==1.7.0
 pyasn1==0.6.5
 pyasn1_modules==0.4.2
 pycparser==3.12
+Pygments==2.21.0
+pytest==9.2.0
+pytest-order==1.5.0
 python-dotenv==1.2.4
 requests==2.34.2
 urllib3==2.8.1
