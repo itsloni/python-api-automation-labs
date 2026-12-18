@@ -56,6 +56,6 @@ def test_delete_user():
     assert res.elapsed.total_seconds() < 2, "Too slow"
     data = res.text
     assert data == "", "Response not empty"
-    print("User dleted successfully")
+    print("User deleted successfully")
 
 
