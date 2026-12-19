@@ -40,10 +40,12 @@ class TestAuthentication:
 
     def test_api_key_auth(self):
         query_params = {
-            "appid" : "b819eb6c53c417a8d4ba246a34ec6bff"
+            "appid" : f"{os.getenv("openweatherAPIKey")}"
         }
-
         req = requests.get("https://api.openweathermap.org/data/2.5/weather?q=calgary", params=query_params)
+        assert req.status_code == 200, "wrong status code"
+        response = req.json()
+        print(response)
 
 
 
