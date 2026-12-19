@@ -26,6 +26,16 @@ class TestAuthentication:
         print(response)
         assert response["authenticated"] == True, "Wrong Authentication"
 
+    def test_bearer_token_auth(self):
+        HEADERS = {
+            "Authorization" : "Bearer ",
+        }
+        req = requests.get("https://api.github.com/user/repos", headers=HEADERS)
+        assert req.status_code == 200, "wrong status code"
+        response = req.json()
+        print(response)
+
+
 
 
 
