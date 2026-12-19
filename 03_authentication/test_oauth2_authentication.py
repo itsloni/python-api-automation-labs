@@ -43,6 +43,6 @@ class TestOAuth2SpotifyAPI:
         album = req.json()
         #print(json.dumps(album, indent=4))
         for songs in album["items"]:
-            print(songs["name"], songs["track_number"])
-        # print(json.dumps(album["items"]["name"], indent=4))
-        # print(json.dumps(album["items"]["track_number"], indent=4))
+            if songs == album["items"][0]:
+                print("\n")
+            print(f"Track Number: {songs["track_number"]}. Song Title: {songs["name"]}")
