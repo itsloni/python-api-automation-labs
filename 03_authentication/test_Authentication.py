@@ -38,6 +38,13 @@ class TestAuthentication:
         response = req.json()
         print(response)
 
+    def test_api_key_auth(self):
+        query_params = {
+            "appid" : "b819eb6c53c417a8d4ba246a34ec6bff"
+        }
+
+        req = requests.get("https://api.openweathermap.org/data/2.5/weather?q=calgary", params=query_params)
+
 
 
 
