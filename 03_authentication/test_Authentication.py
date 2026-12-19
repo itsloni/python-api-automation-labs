@@ -6,12 +6,29 @@
 # 4.) OAuth2 authentication.
 # 5.) API key authentication.
 import requests
-
-# 1.) basic or pre-basic preemptive authentication.
+from requests.auth import HTTPDigestAuth # This class attaches a digest authentication to the http request
 class TestAuthentication:
+    # 1.) basic or pre-basic preemptive authentication.
     def test_basic_auth(self):
         req = requests.get("https://postman-echo.com/basic-auth", auth=("postman", "password"))
         assert req.status_code == 200, "wrong Status Code"
         response = req.json()
         print(response)
-        assert response["authentication"] == "True", "Wrong Authentication"
+        assert response["authenticated"] == True, "Wrong Authentication"
+
+    # 2.) Digest authentication.
+    def test_digest_auth(self):
+        # Now here because we're using Digest auth we need to import the HTTPDigestAuth class.
+        # This class attaches a Digest authentication to the http request below:
+        req = requests.get("https://postman-echo.com/digest-auth", auth=HTTPDigestAuth("postman", "password"),)
+        assert req.status_code == 200, "wrong Status Code"
+        response = req.json()
+        print(response)
+        assert response["authenticated"] == True, "Wrong Authentication"
+
+
+
+
+
+
+
