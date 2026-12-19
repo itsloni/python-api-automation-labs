@@ -47,6 +47,11 @@ class TestAuthentication:
         response = req.json()
         print(response)
 
+    def test_oauth2(self):
+        HEADERS = {
+
+        }
+
 
 
 
