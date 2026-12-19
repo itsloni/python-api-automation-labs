@@ -6,7 +6,7 @@ load_dotenv()
 
 user_id = None
 HEADERS = {
-    "x-api-key" : os.getenv("APIkey"),
+    "x-api-key" : os.getenv("reqresAPIkey"),
     "Content-Type" : "application/json"
 }
 @pytest.mark.order(1)
