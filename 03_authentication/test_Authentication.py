@@ -6,6 +6,9 @@
 # 4.) OAuth2 authentication.
 # 5.) API key authentication.
 import requests
+import os
+from dotenv import load_dotenv
+load_dotenv()
 from requests.auth import HTTPDigestAuth # This class attaches a digest authentication to the http request
 class TestAuthentication:
     # 1.) basic or pre-basic preemptive authentication.
@@ -28,7 +31,7 @@ class TestAuthentication:
 
     def test_bearer_token_auth(self):
         HEADERS = {
-            "Authorization" : "Bearer ",
+            "Authorization" : f"Bearer {os.getenv("DummyGitBearerHubToken")}"
         }
         req = requests.get("https://api.github.com/user/repos", headers=HEADERS)
         assert req.status_code == 200, "wrong status code"
