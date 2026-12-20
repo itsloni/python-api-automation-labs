@@ -43,4 +43,9 @@ class TestFileUploadDownload:
                 print("nice")
         print(data)
 
-
+    def test_download_file(self):
+        filename = "manup.txt"
+        req = requests.get(f"{self.BASE_URL}/downloadFile/{filename}")
+        assert req.status_code == 200, "Wrong status code"
+        data = req.json()
+        print(data)
