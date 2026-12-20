@@ -47,5 +47,8 @@ class TestFileUploadDownload:
         filename = "manup.txt"
         req = requests.get(f"{self.BASE_URL}/downloadFile/{filename}")
         assert req.status_code == 200, "Wrong status code"
-        data = req.json()
-        print(data)
+        output_path = Path(f"04_files_cookies_headers/uploads/downloaded_{filename}")
+        with open(output_path, "wb") as file:
+            file.write(req.content)
+        data = req.headers
+        print("mannnnnnnnnnn downnnnnnn ririr", data)
