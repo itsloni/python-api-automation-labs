@@ -13,6 +13,7 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 
+
 print("HELLOOOOOOOOOO", BASE_DIR)
 class TestFileUploadDownload:
     BASE_URL = "http://127.0.0.1:8080"
@@ -21,7 +22,7 @@ class TestFileUploadDownload:
     def test_upload_single_file(self):
         with open(self.file_path1, "rb") as file:
             #file1.read()  Notice we do not use this style to read why? Because requests calls f.read() for you under the hood! SO instead we do below:
-            files = {"file" : file}
+            files = {"file" : file} # NOTE: The key is singular file because it's a single file we're uploading.
             req = requests.post(f"{self.BASE_URL}/uploadFile", files=files)
         assert req.status_code == 200, "Upload Failed"
         print(req.status_code)
@@ -31,7 +32,15 @@ class TestFileUploadDownload:
 
     def test_upload_multiple_files(self):
         with open(self.file_path1, "rb") as file1, open(self.file_path2, "rb") as file2:
-            files = [()]
-
+            files = [("files",file1), ("files", file2)]# NOTE: The key is plural "files" because it's multiple files we're uploading.
+            req = requests.post(f"{self.BASE_URL}/uploadMultipleFiles", files=files)
+        assert req.status_code == 200, "Wrong upload"
+        data = req.json()
+        for item in data:
+            if item["fileName"] == "manup.txt":
+                print("solid")
+            if item["fileName"] == "numbers.txt":
+                print("nice")
+        print(data)
 
 
