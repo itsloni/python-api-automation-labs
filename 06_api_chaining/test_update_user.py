@@ -20,7 +20,7 @@ class TestUpdateUser:
         user_id = create_user
         request_payload = {
             "name": "Loni",
-            "email": "loni@spacexsi.tesla.org"
+            "email": "loni@spAcexsi.tesla"
         }
         req = requests.patch(f"{BASE_URL}/{user_id}", json=request_payload, headers=HEADERS)
         assert req.status_code == 200, "Wrong status code"

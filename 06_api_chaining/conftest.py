@@ -28,4 +28,7 @@ def create_user():
     user_id = response["id"]
     assert user_id, "USER_ID is not generated"
     print("\nCreate Response\n", json.dumps(response, indent=4), "\n", user_id)
-    return response["id"]
+    yield user_id
+    req = requests.delete(f"{BASE_URL}/{user_id}", headers=HEADERS)
+    assert req.status_code == 204, "Wrong status code"
+    print("COMPLETED!")
