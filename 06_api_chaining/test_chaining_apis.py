@@ -15,3 +15,6 @@ HEADERS = {
 }
 faker = Faker()
 
+class TestChainingAPIs:
+
+    def test_create_user(self):
