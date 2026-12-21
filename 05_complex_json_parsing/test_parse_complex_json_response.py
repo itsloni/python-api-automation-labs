@@ -40,15 +40,27 @@ class TestParseComplexJSONResponse:
 
 
 
+    def test_recent_orders_validation(self):
+        recent_orders = self.read_json_response["data"]["recentOrders"]
+        assert len(recent_orders) == 2, "Order incomplete"
+        assert recent_orders[0]["orderId"] == 101, "Wrong order Id"
+        assert recent_orders[0]["totalAmount"] == 1226.49, "Wrong total amount"
+        assert recent_orders[0]["items"][1]["name"] == "Mouse", "Wrong name"
+        assert recent_orders[0]["items"][1]["price"] == 25.50, "Wrong price"
+        assert recent_orders[1]["items"][0]["name"] == "Smartphone", "Wrong order"
+        assert recent_orders[1]["items"][0]["price"] == 799.99, "Wrong price"
 
 
 
+    def test_preference_and_metadata_validation(self):
+        user_language_preferences = self.read_json_response["data"]["userDetails"]["preferences"]["languages"]
+        assert len(user_language_preferences)  == 3, "languages should be 3"
+        assert user_language_preferences[0] == "English", "Language should be English"
+        assert user_language_preferences[1] == "Spanish", "Language should be Spanish"
+        assert user_language_preferences[2] == "French", "Language should be French"
 
+        metadata = self.read_json_response["meta"]
+        assert metadata["requestId"] == "abc123xyz", "Wrong request id."
+        assert metadata["responseTimeMs"] < 300, "Response time mismatch"
 
-
-
-    # def test_recent_orders_validation(self):
-    #
-    #
-# def test_preference_and_metadata_validation(self):
 
