@@ -15,10 +15,11 @@ HEADERS = {
 }
 faker = Faker()
 
-
-def test_get_user_details(self, user_id):
-    user_id = create_user
-    req = requests.get(f"{BASE_URL}/{user_id}", headers=HEADERS)
-    assert req.status_code == 200, "Wrong status code"
-    response = req.json()
-    print("\nGET Response\n", json.dumps(response, indent=4))
+class TestGetUser:
+    def test_get_user_details(self, create_user):
+        user_id = create_user
+        assert user_id is not None, "USER_ID is not generated"
+        req = requests.get(f"{BASE_URL}/{user_id}", headers=HEADERS)
+        assert req.status_code == 200, "Wrong status code"
+        response = req.json()
+        print("\nGET Response\n", json.dumps(response, indent=4))
