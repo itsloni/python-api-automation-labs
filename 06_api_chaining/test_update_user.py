@@ -1,6 +1,4 @@
 import requests
-import pytest
-from faker import Faker
 from dotenv import load_dotenv
 import json
 import os
