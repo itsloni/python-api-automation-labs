@@ -20,6 +20,27 @@ class TestParseComplexJSONResponse:
         assert self.read_json_response["status"] == "success", "wrong status code"
         print(self.read_json_response["status"])
 
+        user_details = self.read_json_response["data"]["userDetails"]
+        assert user_details["id"] == 12345, "Wrong id"
+        assert user_details["name"] == "John Doe", "Wrong name"
+        assert user_details["email"] == "john.doe@example.com", "Wrong email"
+
+        home_phone = user_details["phoneNumbers"]
+        assert home_phone[0]["type"] == "home", "Wrong number type"
+        assert home_phone[0]["number"] == "123-456-7890", "Wrong number"
+
+        geo_location = user_details["address"]["geo"]
+        assert geo_location["latitude"] == 39.7817, "Wrong latitude"
+        assert geo_location["longitude"] == -89.6501, "Wrong longitude"
+
+        preferences = user_details["preferences"]
+        assert preferences["notifications"] is True, "Expected notifications to be true"
+        assert preferences["theme"] == "dark", "Wrong theme"
+
+
+
+
+
 
 
 
